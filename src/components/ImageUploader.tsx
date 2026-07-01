@@ -5,16 +5,7 @@ import { Upload, Camera, X, RefreshCw, Leaf } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import axios from 'axios';
 import toast from 'react-hot-toast';
-
-interface PredictionResult {
-  identified: boolean;
-  message?: string;
-  uploadId: string;
-  confidence?: number;
-  confidencePercent?: number;
-  plant?: Record<string, unknown>;
-  imageUrl?: string;
-}
+import { PredictionResult } from '@/types/plant';
 
 interface ImageUploaderProps {
   onResult: (result: PredictionResult) => void;

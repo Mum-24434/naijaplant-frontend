@@ -2,24 +2,7 @@
 import { motion } from 'framer-motion';
 import { Leaf, MapPin, AlertTriangle, FlaskConical, BookOpen, Scissors, ChefHat } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-
-interface PlantData {
-  id: string;
-  name: string;
-  botanicalName: string;
-  description: string;
-  uses: string[];
-  traditionalUses: string[];
-  family: string;
-  precautions: string;
-  region: string[];
-  imageUrl?: string;
-  yorubaName?: string;
-  hausaName?: string;
-  igboName?: string;
-  partsUsed?: string[];
-  preparationMethods?: string[];
-}
+import { PlantData } from '@/types/plant';
 
 export default function PlantCard({ plant, confidence }: { plant: PlantData; confidence?: number }) {
   const { t } = useLanguage();

@@ -6,36 +6,16 @@ import axios from 'axios';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import PlantCard from '@/components/PlantCard';
+import { PlantData, PlantSummary } from '@/types/plant';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
-
-interface PlantSummary {
-  id: string;
-  name: string;
-  botanicalName: string;
-  family: string;
-  imageUrl?: string;
-  yorubaName?: string;
-  hausaName?: string;
-  igboName?: string;
-  description: string;
-}
-
-interface PlantDetail extends PlantSummary {
-  uses: string[];
-  traditionalUses: string[];
-  precautions: string;
-  region: string[];
-  partsUsed?: string[];
-  preparationMethods?: string[];
-}
 
 export default function PlantsClient() {
   const { t } = useLanguage();
   const [plants, setPlants] = useState<PlantSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [selected, setSelected] = useState<PlantDetail | null>(null);
+  const [selected, setSelected] = useState<PlantData | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
   useEffect(() => {
@@ -58,7 +38,7 @@ export default function PlantsClient() {
       const res = await axios.get(`${API_URL}/api/plants/${plant.id}`);
       setSelected(res.data.plant);
     } catch {
-      setSelected(plant as PlantDetail);
+      setSelected(plant as PlantData);
     } finally {
       setLoadingDetail(false);
     }

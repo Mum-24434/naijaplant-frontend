@@ -6,14 +6,7 @@ import ImageUploader from '@/components/ImageUploader';
 import PlantCard from '@/components/PlantCard';
 import LeafParticles from '@/components/LeafParticles';
 import { useLanguage } from '@/context/LanguageContext';
-
-interface PredictionResult {
-  identified: boolean;
-  message?: string;
-  uploadId: string;
-  confidence?: number;
-  plant?: Record<string, unknown>;
-}
+import { PredictionResult } from '@/types/plant';
 
 export default function IdentifyClient() {
   const { t } = useLanguage();
@@ -115,7 +108,7 @@ export default function IdentifyClient() {
                     </button>
                   </div>
                   <PlantCard
-                    plant={result.plant as Parameters<typeof PlantCard>[0]['plant']}
+                    plant={result.plant}
                     confidence={result.confidence}
                   />
                 </>
